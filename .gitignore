@@ -27,5 +27,6 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Leftover local course documents and installers (not part of the application)
-images/
+# Leftover local course documents and installers (not part of the application).
+# Leading slash anchors this to the repository root only — apps/web/public/images/ must be committed.
+/images/
