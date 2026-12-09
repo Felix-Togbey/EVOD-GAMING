@@ -106,6 +106,8 @@ test('registration, authentication, authorization and favorites work end-to-end'
   assert.equal(afterLogout.status, 401);
 });
 
+const tinyPng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+
 test('admin login can create content and read contact messages', async () => {
   const admin = jar();
   const login = await call('/api/auth/login', {
@@ -127,9 +129,11 @@ test('admin login can create content and read contact messages', async () => {
       description: 'Created by the automated smoke test.',
       genre: 'RPG',
       slug: `smoke-game-${Date.now()}`,
+      imageUrl: tinyPng,
     },
   });
   assert.equal(created.status, 201);
+  assert.equal(created.data.game.imageUrl, tinyPng);
 
   const inbox = await call('/api/contact', { cookies: admin });
   assert.equal(inbox.status, 200);

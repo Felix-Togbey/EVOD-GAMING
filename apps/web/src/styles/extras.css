@@ -99,6 +99,13 @@ header nav a.active { color: var(--accent-secondary); text-decoration: underline
 .admin-form .admin-field { display: grid; grid-template-columns: 180px 1fr; align-items: start; gap: 12px; }
 .admin-form .admin-field label { margin-top: 12px; }
 .admin-table select { width: auto; min-width: 140px; padding: 6px; margin: 0; }
+.admin-item { display: flex; align-items: center; gap: 10px; }
+.admin-thumb { width: 44px; height: 32px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border-color); }
+.image-field { display: flex; flex-direction: column; gap: 8px; }
+.image-field input[type="file"] { width: 100%; padding: 8px; }
+.image-field small { color: var(--muted-text); }
+.image-preview-row { display: flex; align-items: center; gap: 12px; }
+.image-preview { width: 96px; height: 64px; object-fit: cover; border: 1px solid var(--border-color); border-radius: 6px; }
 
 @media (max-width: 768px) {
     .news-cards-grid { grid-template-columns: 1fr; }

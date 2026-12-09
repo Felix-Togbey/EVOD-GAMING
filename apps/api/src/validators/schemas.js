@@ -4,7 +4,21 @@ export const username = z.string().trim().min(3).max(30).regex(/^[a-zA-Z0-9_]+$/
 export const email = z.string().trim().email().max(254);
 export const password = z.string().min(8, 'Password must contain at least 8 characters.').max(128);
 export const slug = z.string().trim().min(1).max(120).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use a lowercase URL-friendly slug.');
-export const imageUrl = z.string().trim().max(500).refine((value) => value === '' || value.startsWith('/') || /^https?:\/\//.test(value), 'Use an absolute URL or a path starting with /.').optional().or(z.literal(''));
+// Uploaded images arrive as data URLs (max 2 MB file ≈ 2.7 MB base64).
+export const imageUrl = z
+  .string()
+  .trim()
+  .max(4_000_000)
+  .refine(
+    (value) =>
+      value === '' ||
+      value.startsWith('/') ||
+      /^https?:\/\//.test(value) ||
+      /^data:image\/(png|jpeg|jpg|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(value),
+    'Upload a PNG, JPEG, GIF or WebP image, or enter an absolute URL / path starting with /.',
+  )
+  .optional()
+  .or(z.literal(''));
 
 export const registerSchema = z
   .object({
