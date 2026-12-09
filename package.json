@@ -1,0 +1,20 @@
+{
+  "name": "evod-gaming",
+  "private": true,
+  "version": "2.0.0",
+  "description": "EVOD Gaming full-stack community platform (React + Express + Prisma)",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "npm.cmd --prefix apps/api run dev",
+    "dev:web": "npm.cmd --prefix apps/web run dev",
+    "install:all": "npm.cmd --prefix apps/api install && npm.cmd --prefix apps/web install",
+    "db:setup": "npm.cmd --prefix apps/api run db:setup",
+    "db:seed": "npm.cmd --prefix apps/api run db:seed",
+    "build": "npm.cmd --prefix apps/web run build",
+    "start": "npm.cmd --prefix apps/api start",
+    "test:api": "npm.cmd --prefix apps/api run test"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

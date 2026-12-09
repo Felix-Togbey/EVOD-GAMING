@@ -1,0 +1,107 @@
+/* React app additions — the original design tokens live in global.css. */
+
+.brand { text-decoration: none; }
+.brand h1 { text-decoration: none; }
+header nav a.active { color: var(--accent-secondary); text-decoration: underline; text-underline-offset: 6px; }
+.header-actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+#themeToggle { margin-top: 0; }
+.ghost-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+}
+.ghost-btn:hover { background: var(--tag-bg); }
+.footer-note { font-size: 12px; margin-top: 8px; }
+
+/* Forms */
+.form-section { max-width: 720px; margin: 0 auto; }
+.stacked-form { display: flex; flex-direction: column; gap: 6px; }
+.stacked-form label { color: var(--body-text); font-weight: bold; margin-top: 12px; }
+.stacked-form input,
+.stacked-form select,
+.stacked-form textarea { margin-top: 4px; }
+.stacked-form > button { margin-top: 22px; align-self: flex-start; }
+.stacked-form button:disabled { opacity: 0.6; cursor: not-allowed; }
+.checkbox-group { border: 1px solid var(--border-color); border-radius: 8px; margin-top: 16px; padding: 12px; }
+.checkbox-group legend { color: var(--accent-color); font-weight: bold; padding: 0 6px; }
+.inline-label { display: inline-flex !important; align-items: center; gap: 8px; margin: 8px 16px 4px 0 !important; font-weight: normal !important; }
+.inline-label input[type="checkbox"] { width: auto; margin: 0; }
+.form-footer { margin-top: 18px; }
+.form-footer a, .inline-link, .back-link { color: var(--accent-secondary); text-decoration: none; font-weight: bold; }
+.form-footer a:hover, .inline-link:hover, .back-link:hover { text-decoration: underline; }
+.demo-credentials { margin-top: 24px; padding: 16px; border: 1px dashed var(--border-color); border-radius: 8px; }
+.demo-credentials h3 { color: var(--accent-color); margin-bottom: 8px; }
+.demo-credentials p { margin-top: 6px; font-size: 14px; }
+.demo-credentials code { color: var(--accent-secondary); }
+
+/* Feedback */
+.notice { padding: 12px 16px; border-radius: 8px; margin: 16px 0; border: 1px solid var(--border-color); }
+.notice-success { color: #4ade80; border-color: #22c55e55; background: #22c55e14; }
+.notice-error { color: #f87171; border-color: #ef444455; background: #ef444414; }
+.notice-info { color: var(--accent-secondary); }
+.loader { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 30px; color: var(--secondary-text); }
+.spinner {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--accent-color);
+    animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Content grids */
+.news-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 20px; }
+.featured-wrapper { max-width: 100%; }
+.featured-wrapper .featured-news { margin: 0; max-width: none; }
+.article-page { max-width: 860px; margin: 0 auto; }
+.article-page .featured-image { margin-top: 20px; }
+.article-page h2 { color: var(--text-color); font-size: 32px; margin: 14px 0; }
+.article-summary { font-size: 18px; color: var(--body-text); margin-bottom: 16px; }
+.article-content { color: var(--body-text); line-height: 1.9; white-space: pre-wrap; }
+.event-btn.registered { background-color: #22c55e; color: #0d1117; }
+.attendee-count { margin-top: 10px !important; font-size: 12px; color: var(--muted-text); }
+
+/* Account */
+.account-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 30px; }
+.account-grid h2 { color: var(--accent-color); margin-bottom: 16px; }
+.account-grid > div:last-child h2 { margin-top: 30px; }
+.account-list { list-style: none; }
+.account-list li {
+    display: flex; justify-content: space-between; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid var(--border-color);
+}
+.account-list a { color: var(--text-color); text-decoration: none; }
+.account-list span { color: var(--muted-text); font-size: 13px; }
+
+/* Admin */
+.admin-panel { background: var(--header-color); border-radius: 12px; padding: 28px; margin-bottom: 30px; }
+.admin-panel h2 { color: var(--accent-color); margin-bottom: 18px; }
+.admin-panel h3 { color: var(--accent-secondary); font-size: 18px; margin: 24px 0 12px; }
+.admin-table-wrap { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.admin-table th, .admin-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+.admin-table th { color: var(--accent-secondary); }
+.admin-table small { color: var(--muted-text); }
+.message-cell { max-width: 320px; overflow-wrap: anywhere; }
+.table-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.small-btn { padding: 6px 12px; font-size: 13px; }
+.small-btn.danger, button.danger { background-color: #e63946; }
+.admin-form { max-width: 640px; }
+.admin-form .admin-field { display: grid; grid-template-columns: 180px 1fr; align-items: start; gap: 12px; }
+.admin-form .admin-field label { margin-top: 12px; }
+.admin-table select { width: auto; min-width: 140px; padding: 6px; margin: 0; }
+
+@media (max-width: 768px) {
+    .news-cards-grid { grid-template-columns: 1fr; }
+    .account-grid { grid-template-columns: 1fr; }
+    .admin-form .admin-field { grid-template-columns: 1fr; gap: 4px; }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "evod-api",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Express REST API for EVOD Gaming",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "db:generate": "node scripts/prisma.mjs generate --schema prisma/schema.prisma",
+    "db:generate:postgres": "node scripts/prisma.mjs generate --schema prisma/schema.postgres.prisma",
+    "db:push": "node scripts/prisma.mjs db push --schema prisma/schema.prisma",
+    "db:push:postgres": "node scripts/prisma.mjs db push --schema prisma/schema.postgres.prisma",
+    "db:setup": "npm run db:generate && npm run db:push && npm run db:seed",
+    "db:seed": "node prisma/seed.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "7.10.1",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "bcryptjs": "2.4.3",
+    "cookie-parser": "1.4.7",
+    "cors": "2.8.5",
+    "dotenv": "16.4.7",
+    "express": "4.22.3",
+    "express-rate-limit": "7.5.0",
+    "helmet": "8.0.0",
+    "jsonwebtoken": "9.0.2",
+    "morgan": "1.12.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "nodemon": "3.1.9",
+    "prisma": "7.10.1"
+  },
+  "overrides": {
+    "effect": "3.22.6"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true,
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true
+  }
+}
