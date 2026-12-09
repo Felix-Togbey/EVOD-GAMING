@@ -29,7 +29,7 @@ app.use(cors({
     return callback(null, env.corsOrigins.includes(normalized));
   },
 }));
-app.use(express.json({ limit: '6mb' })); // allows base64 image uploads from the admin dashboard
+app.use(express.json({ limit: '100kb' }));
 app.use(cookieParser());
 if (!env.isProd) app.use(morgan('dev'));
 app.use(checkOrigin);

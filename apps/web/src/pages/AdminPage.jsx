@@ -8,7 +8,7 @@ const gameFields = [
   { name: 'slug', label: 'Slug (optional — generated from name)', type: 'text' },
   { name: 'description', label: 'Description', type: 'textarea', required: true },
   { name: 'genre', label: 'Genre', type: 'select', options: ['FPS', 'Action', 'Sandbox', 'RPG', 'Sports'], required: true },
-  { name: 'imageUrl', label: 'Image (upload a file or keep an existing URL)', type: 'image' },
+  { name: 'imageUrl', label: 'Image URL (e.g. /images/gta.png)', type: 'text' },
 ];
 
 const newsFields = [
@@ -17,7 +17,7 @@ const newsFields = [
   { name: 'summary', label: 'Summary', type: 'textarea', required: true },
   { name: 'content', label: 'Full article (optional)', type: 'textarea' },
   { name: 'category', label: 'Category', type: 'select', options: ['community', 'updates', 'esports', 'gaming'], required: true },
-  { name: 'imageUrl', label: 'Image (upload a file or keep an existing URL)', type: 'image' },
+  { name: 'imageUrl', label: 'Image URL', type: 'text' },
   { name: 'publishedAt', label: 'Published at', type: 'datetime-local' },
 ];
 
@@ -26,13 +26,11 @@ const eventFields = [
   { name: 'slug', label: 'Slug (optional)', type: 'text' },
   { name: 'description', label: 'Description', type: 'textarea', required: true },
   { name: 'category', label: 'Category', type: 'text', required: true },
-  { name: 'imageUrl', label: 'Image (upload a file or keep an existing URL)', type: 'image' },
+  { name: 'imageUrl', label: 'Image URL', type: 'text' },
   { name: 'eventDate', label: 'Event date', type: 'datetime-local', required: true },
   { name: 'time', label: 'Time (display)', type: 'text' },
   { name: 'game', label: 'Game', type: 'text' },
 ];
-
-const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 
 const empty = (fields) => Object.fromEntries(fields.map((field) => [field.name, '']));
 const displayValue = (value, field) => {
@@ -61,26 +59,6 @@ function CrudPanel({ title, endpoint, fields, itemLabel }) {
   };
 
   const rebuild = () => setReloadKey((key) => key + 1);
-
-  const handleImage = (fieldName, file) => {
-    if (!file) return;
-    if (file.size > MAX_IMAGE_BYTES) {
-      setMessage('Images must be smaller than 2 MB.');
-      setType('error');
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      setForm((current) => ({ ...current, [fieldName]: String(reader.result) }));
-      setMessage(`${file.name} is ready to save with the form.`);
-      setType('success');
-    };
-    reader.onerror = () => {
-      setMessage('Could not read that image. Try another file.');
-      setType('error');
-    };
-    reader.readAsDataURL(file);
-  };
 
   const submit = async (event) => {
     event.preventDefault();
@@ -130,12 +108,7 @@ function CrudPanel({ title, endpoint, fields, itemLabel }) {
           <tbody>
             {(data?.items || []).map((item) => (
               <tr key={item.id}>
-                <td>
-                  <div className="admin-item">
-                    {item.imageUrl && <img className="admin-thumb" src={item.imageUrl} alt="" />}
-                    <strong>{itemLabel(item)}</strong>
-                  </div>
-                </td>
+                <td><strong>{itemLabel(item)}</strong></td>
                 <td>{item.genre || item.category || ''}</td>
                 <td className="table-actions">
                   <button type="button" className="small-btn" onClick={() => startEdit(item)}>Edit</button>
@@ -152,23 +125,7 @@ function CrudPanel({ title, endpoint, fields, itemLabel }) {
         {fields.map((field) => (
           <div key={field.name} className="admin-field">
             <label htmlFor={`${endpoint}-${field.name}`}>{field.label}:</label>
-            {field.type === 'image' ? (
-              <div className="image-field">
-                <input
-                  id={`${endpoint}-${field.name}`}
-                  type="file"
-                  accept="image/png,image/jpeg,image/gif,image/webp"
-                  onChange={(event) => handleImage(field.name, event.target.files?.[0])}
-                />
-                {form[field.name] && (
-                  <div className="image-preview-row">
-                    <img className="image-preview" src={form[field.name]} alt="Selected preview" />
-                    <button type="button" className="small-btn" onClick={() => setForm({ ...form, [field.name]: '' })}>Remove image</button>
-                  </div>
-                )}
-                <small>Max 2 MB. The image is saved with the item and survives redeploys.</small>
-              </div>
-            ) : field.type === 'textarea' ? (
+            {field.type === 'textarea' ? (
               <textarea id={`${endpoint}-${field.name}`} rows="3" value={form[field.name] || ''} required={field.required} onChange={(event) => setForm({ ...form, [field.name]: event.target.value })} />
             ) : field.type === 'select' ? (
               <select id={`${endpoint}-${field.name}`} value={form[field.name] || ''} required={field.required} onChange={(event) => setForm({ ...form, [field.name]: event.target.value })}>

@@ -35,7 +35,7 @@ Members can create an account, sign in, save favourite games, register for tourn
 - **Join / Login** — real registration and login with hashed passwords, validation, and automatic event selection from invitation links.
 - **Account** — profile editing, favourite games, event registrations, and optional password change.
 - **Contact** — messages are validated, rate-limited, and stored in the database; admins see them in the dashboard.
-- **Admin dashboard** — CRUD for games, news, and events, plus contact-message status management. Images can be uploaded directly from the form (PNG/JPEG/GIF/WebP, max 2 MB); they are stored with the item as a data URL, so they survive redeploys. Existing `/images/...` paths and external image URLs also work.
+- **Admin dashboard** — CRUD for games, news, and events, plus contact-message status management.
 - **Dark/light theme** — persisted preference with the original colour system.
 - **Responsive design** — desktop, tablet, and mobile layouts inherited from the original design.
 
