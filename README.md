@@ -257,6 +257,8 @@ The `render.yaml` blueprint creates **one managed PostgreSQL database**, **one N
    - generate a PostgreSQL Prisma client (`db:generate:postgres`);
    - push the schema and seed games/news/events/admin (`db:push:postgres`, `db:seed`);
    - build the React app and publish `apps/web/dist`.
+
+   The schema push and seed run in the API **build command**: Render's `preDeployCommand` is only available on paid plans. Both operations are idempotent (`db push` plus Prisma `upsert`), so redeploying is safe.
 6. Set the API URL on the static site if your service names differ: the blueprint assumes
    `VITE_API_URL=https://evod-api.onrender.com/api` and `CORS_ORIGIN=https://evod-web.onrender.com`.
 7. Visit `https://evod-web.onrender.com`. The first request after a period of inactivity may take ~30–60 seconds on the free plan (the service sleeps).
